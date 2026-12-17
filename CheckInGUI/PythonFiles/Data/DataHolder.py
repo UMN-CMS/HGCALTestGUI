@@ -116,10 +116,8 @@ class DataHolder():
         full = self.get_full_ID()
         #returns true if the board is new, false if not
         is_new_board, in_id = self.data_sender.is_new_board(full)
-
         comments = self.data_dict['comments']
         self.data_dict['is_new_board'] = is_new_board
-        
         if is_new_board == True:
             #logger.info('Board is new, checking it in.')
             #user = self.data_dict['user_ID']

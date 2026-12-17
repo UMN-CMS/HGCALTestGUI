@@ -343,6 +343,7 @@ class ScanScene(ttk.Frame):
     # Function to activate the submit button
     def show_submit_button(self):
         barcode = self.ent_full.get()
+        self.data_holder.set_full_ID(barcode)
         self.data_holder.decode_label(barcode)
         in_id = self.data_holder.check_if_new_board()
         major = self.data_holder.label_info['Major Type']
