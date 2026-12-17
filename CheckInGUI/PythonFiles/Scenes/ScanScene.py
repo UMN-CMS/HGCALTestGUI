@@ -344,6 +344,7 @@ class ScanScene(ttk.Frame):
     def show_submit_button(self):
         barcode = self.ent_full.get()
         self.data_holder.decode_label(barcode)
+        in_id = self.data_holder.check_if_new_board()
         major = self.data_holder.label_info['Major Type']
         sn = self.data_holder.label_info['SN']
         if major != 'HD-Wagon':
@@ -363,7 +364,15 @@ class ScanScene(ttk.Frame):
             self.label_sn.update()
             self.label_major.update()
             return
-
+        elif in_id is None:
+            self.btn_submit['state'] = 'disabled'
+            self.label_major['text'] = 'Board has not been checked in, please check in first.'
+            self.label_sub['text'] = ''
+            self.label_sn['text'] = ''
+            self.label_sub.update()
+            self.label_sn.update()
+            self.label_major.update()
+            return
         else:
             self.btn_submit["state"] = "active"
         

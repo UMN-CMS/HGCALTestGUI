@@ -121,11 +121,11 @@ class DataHolder():
         self.data_dict['is_new_board'] = is_new_board
         
         if is_new_board == True:
-            logger.info('Board is new, checking it in.')
-            user = self.data_dict['user_ID']
+            #logger.info('Board is new, checking it in.')
+            #user = self.data_dict['user_ID']
             # data sender's add new board function returns the check in id
-            self.data_dict['in_id'] = self.data_sender.add_new_board(full, user, comments, self.data_dict['manufacturer'])
-
+            #self.data_dict['in_id'] = self.data_sender.add_new_board(full, user, comments, self.data_dict['manufacturer'])
+            return None
         else:
             # if the board is not new, this returns the previous testing information on the board
             logger.info('Board has already been checked in, getting previous results.')
